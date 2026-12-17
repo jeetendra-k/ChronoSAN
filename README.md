@@ -1,38 +1,37 @@
-# RAID Simulator
-#### [Erik McLaughlin](https://erikcmclaughlin.com), Tyler Wright & Dave Robins
+# StorageLab (ChronoSAN) — Interactive Storage & Disaster Recovery Simulator
 
-## Description
-RAID Simulator is an open source tool written in Python used to demonstrate the differences in RAID levels. 
-This is an ongoing project, currently only RAID levels 0, 1, 4 and 5 are implemented.
+Built on top of **[erikm6872/RAID-Simulator](https://github.com/erikm6872/RAID-Simulator)** (Erik McLaughlin, Tyler Wright & Dave Robins), expanded to cover the full **Information Storage and Management (ISM)** curriculum in a clean, interactive web simulator.
 
-## Prerequisites
-* Python 3.5
-* [Colorama 0.3.7](https://pypi.python.org/pypi/colorama)
+## What's Included
 
-## Run
-* `$ python main.py`
+- **Real Byte-Level RAID Engine (`RAIDClasses/`)**
+  - Supports RAID-0, RAID-1, RAID-4, RAID-5, **RAID-10**, and a newly implemented **Dual-Parity $\text{GF}(2^8)$ Reed-Solomon RAID-6** (`RAID6Controller.py`) that reconstructs any 2 simultaneous disk failures.
+- **Full ISM Simulation (`chronosan/`)**
+  - **Speed & Space:** Drive geometry (seek, rotational latency, transfer), Little's Law queue depth, $M/M/1$ response curve, and Thin/Thick Provisioning.
+  - **Drives & Data:** Interactive byte-by-byte drive platter viewer, hot spares, controller cache, bit-rot injection/scrubbing, and unified Block/NAS/Object views.
+  - **Network & Zoning:** DAS/SCSI, Fibre Channel topologies, `FLOGI` / `PLOGI` / `PRLI` handshakes, and Soft vs. Hard Port Zoning against WWN spoofing.
+  - **Backups & Sync:** `CoW`/`RoW` snapshots, Continuous Data Protection (CDP) journal, backup methods (Full, Incremental, Differential, Synthetic Full, NAS NDMP), RPO/RTO tracking, and 3-site replication.
+  - **Security & Weak-Spot Finder:** Live Privacy/Accuracy/Uptime (CIA) scores and an automatic `networkx` graph analyzer that identifies the easiest failure/attack chain and fixes weak spots in one click.
+- **Time-Travel & Side-by-Side Comparison**
+  - Rewind/replay every event step-by-step across all subsystems, and fork a **What-If Comparison** to replay the exact same failures on a safer setup side-by-side.
 
-## Arguments
+## Quick Start
+
+```bash
+pip install -r requirements.txt
+python run_chronosan.py
 ```
-usage: main.py [-h] [-n DISKS] [-l {0,1,2,3,4,5,6}] [-c CAP] [-f DISK] [-a]
-               [-d [DATA [DATA ...]]] [-p]
 
-RAID-5 Simulator
+Then open **http://127.0.0.1:8765** in your browser.
 
-optional arguments:
-  -h, --help            show this help message and exit
-  -n DISKS, --numdisks DISKS
-                        Number of disks in the RAID array. Default=5
-  -l {0,1,2,3,4,5,6}, --level {0,1,2,3,4,5,6}
-                        RAID level to simulate. Default=5
-  -c CAP, --capacity CAP
-                        Storage capacity of each disk in bytes. Default=0
-                        (unlimited)
-  -f DISK, --fail DISK  Disk number to fail. Default=2
-  -a, --all             Fail each disk in sequence.
-  -d [DATA [DATA ...]], --data [DATA [DATA ...]]
-                        Data strings to write to the disks array. Default is a
-                        series of Lorem Ipsum strings.
-  -p, --pause           Pause script between major actions. Used for demo
-                        purposes.
+### Run Tests
+
+```bash
+python tests_chronosan.py
+```
+
+### Original CLI Mode
+
+```bash
+python main.py -l 6 -n 5 -f 2 -d "ISM Storage Test"
 ```

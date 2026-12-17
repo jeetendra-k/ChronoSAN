@@ -15,10 +15,9 @@ def split_data(data, size):
 
 
 class RAIDController(metaclass=ABCMeta):
-    files = []
-    disks = []
-
     def __init__(self, num_disks, disk_cap=0):
+        self.files = []
+        self.disks = []
         self.num_disks = num_disks
         self.disk_cap = disk_cap
         for i in range(num_disks):

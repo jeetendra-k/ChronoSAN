@@ -59,10 +59,12 @@ class RAID1Controller(RAIDController):
     # Reconstructs a failed disk.
     def reconstruct_disk(self, disk_num):
         print("Reconstructing Disk")
-        if (self.num_disks - len(self.disks)) < 1:
+        if len(self.disks) < 1:
             raise DiskReconstructException("Cannot reconstruct disk: no disks remaining")
 
-        new_disk = Disk(self.disks[0])
+        new_disk = Disk(disk_num, self.disk_cap)
+        for val in self.disks[0].data:
+            new_disk.write(val)
         self.disks.insert(disk_num, new_disk)
 
     def print_data(self):
